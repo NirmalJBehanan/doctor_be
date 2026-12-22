@@ -1821,8 +1821,12 @@ const refundAppointmentPayment = async (slot, paymentId) => {
         }
 
         // Request a new refund
+        // Request a full refund
         const refund = await razorpay.payments.refund(
-            payment.razorpayPaymentId
+            payment.razorpayPaymentId,
+            {
+                amount: Math.round(payment.amount * 100)
+            }
         );
 
         payment.razorpayRefundId = refund.id;
