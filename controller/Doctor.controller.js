@@ -1844,11 +1844,15 @@ const refundAppointmentPayment = async (slot, paymentId) => {
             refundStatus: payment.refundStatus
         };
 
-    } catch (error) {
-        console.log("Refund error:", error);
+    }  catch (error) {
+        console.log("========== REFUND DEBUG ==========");
+        console.log("Error message:", error.message);
+        console.log("Error description:", error.error?.description);
+        console.log("Error code:", error.error?.code);
+        console.log("Status code:", error.statusCode);
+        console.log("Full Razorpay error:", JSON.stringify(error, null, 2));
+        console.log("==================================");
 
-        // Do not assume the refund failed if Razorpay's response
-        // was lost. Check Razorpay Dashboard before retrying.
         throw new Error(
             "Refund status could not be confirmed. Please check Razorpay."
         );
